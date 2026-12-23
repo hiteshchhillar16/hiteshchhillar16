@@ -18,5 +18,3 @@ RUN dotnet publish -c Release
 ```
 
 If a part is forced, nothing else works, so learn it. If it was chosen, something else would have worked, so ask what the choice cost.
-
-I compare the skills with the same model and no skill. [`explain`](https://github.com/hiteshChhillar16/skills/blob/main/skills/explain/SKILL.md) won on a file that was new to me, with me as the judge. [`walk-me-through`](https://github.com/hiteshChhillar16/skills/blob/main/skills/walk-me-through/SKILL.md) has not won yet. Eight of the twelve are still untested.
