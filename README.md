@@ -1,33 +1,22 @@
-# Hi, I'm Hitesh
+# Hitesh Chhillar
 
-I learn new domains fast with AI, and I build agent skills that make what AI tells me something I can trust.
+Lead AI security engineer at a medical device company.
 
-I've been a software engineer for 15 years. I've worked on county government systems, power-plant warranty claims, healthcare records and pharmacy orders, and now AI security. Each time, the domain and the stack were new to me, and each time I learned both deep enough to ship. Since ChatGPT came out in 2022, AI has been how I do that: it teaches me, and I check its work.
+AI can explain any file to you, and you can still be unable to question it. I build [agent skills](https://github.com/hiteshChhillar16/skills) to close that gap. The main one sorts each part of a design into two kinds:
 
-## What I'm building
+```dockerfile
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
 
-**[skills](https://github.com/hiteshChhillar16/skills)**: the agent skills I use every day, for Claude Code, GitHub Copilot and other agents.
+# Chosen: copying the project file first keeps the restore cached when only code changes.
+COPY app.csproj .
+RUN dotnet restore
 
-- **Learn**: [teach-in-phases](https://github.com/hiteshChhillar16/skills/blob/main/skills/teach-in-phases/SKILL.md) teaches one idea at a time and waits for you. [explain](https://github.com/hiteshChhillar16/skills/blob/main/skills/explain/SKILL.md) traces one real example through a system. [walk-me-through](https://github.com/hiteshChhillar16/skills/blob/main/skills/walk-me-through/SKILL.md) covers a whole PR or design in one go.
-- **Trust**: [receipts](https://github.com/hiteshChhillar16/skills/blob/main/skills/receipts/SKILL.md) proves a claim with evidence before you believe it. [skeptic-reviewer](https://github.com/hiteshChhillar16/skills/blob/main/skills/skeptic-reviewer/SKILL.md) reviews your work the way a blunt senior engineer would.
-
-```bash
-claude plugin marketplace add hiteshChhillar16/skills
-claude plugin install hitesh-stack@hitesh
+# Forced: publish cannot compile source that is not there yet.
+COPY . .
+RUN dotnet publish -c Release
 ```
 
-## One line worth copying
+If a part is forced, nothing else works, so learn it. If it was chosen, something else would have worked, so ask what the choice cost.
 
-Paste this into your Copilot instructions, `CLAUDE.md` or `AGENTS.md`:
-
-> When citing commits, PRs, files, lines, workflow runs, Jira issues, Confluence pages, or security-scanner resources and findings I can open, link each one inline. Pin file links to a commit SHA. If a tool returns IDs but no URLs, build the link from the documented format. If the format isn't documented, say the link is untested and give the search fallback.
-
-After that, every claim in an answer links to the commit, file or ticket it came from, so you can check it in one click.
-
-## Now
-
-Lead AI security engineer at a medical device company: guardrails, agent permissions and red-teaming for AI in a regulated setting.
-
-## Stacks I've shipped in
-
-C# and .NET, Java, Python, TypeScript, Angular, React Native, AWS.
+I compare the skills with the same model and no skill. [`explain`](https://github.com/hiteshChhillar16/skills/blob/main/skills/explain/SKILL.md) won on a file that was new to me, with me as the judge. [`walk-me-through`](https://github.com/hiteshChhillar16/skills/blob/main/skills/walk-me-through/SKILL.md) has not won yet. Eight of the twelve are still untested.
