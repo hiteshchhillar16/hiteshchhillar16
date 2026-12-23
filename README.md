@@ -17,4 +17,4 @@ COPY . .
 RUN dotnet publish -c Release
 ```
 
-If a part is forced, nothing else works, so learn it. If it was chosen, something else would have worked, so ask what the choice cost.
+Forced means there is no other way to do it. Chosen means there was another way, so you can ask why this one was picked.
