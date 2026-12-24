@@ -18,3 +18,5 @@ RUN dotnet publish -c Release
 ```
 
 Forced means there is no other way to do it. Chosen means there was another way, so you can ask why this one was picked.
+
+I write about what I'm learning at [hiteshchhillar16.github.io](https://hiteshchhillar16.github.io/).
